@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ساعة العنكبوت الأصلية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            /* خلفية بتدرج دائري برتقالي غامق كما في الصورة */
+            background: radial-gradient(circle, #b35900 0%, #804000 50%, #4d2600 100%);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* حاوية الساعة الخارجية */
+        .clock-outer {
+            width: 350px;
+            height: 350px;
+            border: 4px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            background: transparent;
+        }
+
+        /* خطوط الدقائق الداخلية */
+        .clock-inner-ring {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+        }
+
+        /* التروس الخلفية */
+        .gear {
+            position: absolute;
+            fill: rgba(255, 255, 255, 0.15);
+            pointer-events: none;
+        }
+
+        .gear-1 { top: 50px; left: 40px; width: 120px; animation: rotateCW 20s linear infinite; }
+        .gear-2 { bottom: 40px; right: 40px; width: 100px; animation: rotateCCW 15s linear infinite; }
+        .gear-3 { bottom: 80px; left: 100px; width: 80px; animation: rotateCW 25s linear infinite; }
+
+        @keyframes rotateCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes rotateCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+        /* الأرقام */
+        .number {
+            position: absolute;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            transform: translate(-50%, -50%);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* العقارب */
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            background: white;
+            border-radius: 4px;
+            z-index: 10;
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+
+        .hour-hand { width: 8px; height: 80px; }
+        .minute-hand { width: 5px; height: 110px; }
+        .second-hand { width: 2px; height: 130px; background: #ffcc00; }
+
+        .center-pin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 15px;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+        }
+
+        /* العنكبوت المتدلي */
+        .spider-wrapper {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: dangle 8s ease-in-out infinite;
+            z-index: 20;
+        }
+
+        .web-line {
+            width: 1px;
+            height: 200px;
+            background: white;
+            margin: 0 auto;
+        }
+
+        @keyframes dangle {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 180px); }
+        }
+
+        /* شحطات الساعة */
+        .tick {
+            position: absolute;
+            width: 2px;
+            height: 10px;
+            background: white;
+            left: 50%;
+            transform-origin: 50% 175px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-outer">
+        <div class="clock-inner-ring"></div>
+
+        <!-- التروس -->
+        <svg class="gear gear-1" viewBox="0 0 100 100">
+            <path d="M50 30c-11 0-20 9-20 20s9 20 20 20 20-9 20-20-9-20-20-20zm0 32c-6.6 0-12-5.4-12-12s5.4-12 12-12 12 5.4 12 12-5.4 12-12 12zM50 0l4 15h-8l4-15zm25 7l-7 13-7-4 14-9zm18 18l-13 7-4-7 17 0zm7 25l-15 4v-8l15 4zm-7 25l-14-9 4-7 10 16zm-18 18l-9-14 7-4 2 18zm-25 7l-4-15h8l-4 15zm-25-7l9-14 7 4-16 10zm-18-18l13-7 4 7-17 0zm-7-25l15-4v8l-15-4zm7-25l14 9-4 7-10-16zm18-18l9 14-7 4-2-18z"/>
+        </svg>
+        <svg class="gear gear-2" viewBox="0 0 100 100">
+            <path d="M50 30c-11 0-20 9-20 20s9 20 20 20 20-9 20-20-9-20-20-20zm0 32c-6.6 0-12-5.4-12-12s5.4-12 12-12 12 5.4 12 12-5.4 12-12 12zM50 0l4 15h-8l4-15zm25 7l-7 13-7-4 14-9zm18 18l-13 7-4-7 17 0zm7 25l-15 4v-8l15 4zm-7 25l-14-9 4-7 10 16zm-18 18l-9-14 7-4 2 18zm-25 7l-4-15h8l-4 15zm-25-7l9-14 7 4-16 10zm-18-18l13-7 4 7-17 0zm-7-25l15-4v8l-15-4zm7-25l14 9-4 7-10-16zm18-18l9 14-7 4-2-18z"/>
+        </svg>
+
+        <!-- علامات الساعة -->
+        <div id="ticks"></div>
+        
+        <!-- الأرقام -->
+        <div id="numbers"></div>
+
+        <!-- العقارب -->
+        <div class="hand hour-hand" id="hour"></div>
+        <div class="hand minute-hand" id="minute"></div>
+        <div class="hand second-hand" id="second"></div>
+        <div class="center-pin"></div>
+    </div>
+
+    <!-- العنكبوت -->
+    <div class="spider-wrapper">
+        <div class="web-line"></div>
+        <svg width="40" height="40" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="25" fill="white" />
+            <circle cx="50" cy="25" r="15" fill="white" />
+            <path d="M30 40 Q10 20 5 40" stroke="white" stroke-width="3" fill="none" />
+            <path d="M70 40 Q90 20 95 40" stroke="white" stroke-width="3" fill="none" />
+            <path d="M25 55 Q5 50 0 70" stroke="white" stroke-width="3" fill="none" />
+            <path d="M75 55 Q95 50 100 70" stroke="white" stroke-width="3" fill="none" />
+            <circle cx="45" cy="20" r="2" fill="black" />
+            <circle cx="55" cy="20" r="2" fill="black" />
+        </svg>
+    </div>
+
+    <script>
+        // توليد الأرقام والشحطات
+        const numbersContainer = document.getElementById('numbers');
+        const ticksContainer = document.getElementById('ticks');
+
+        for (let i = 1; i <= 12; i++) {
+            // الأرقام
+            const num = document.createElement('div');
+            num.className = 'number';
+            num.innerHTML = i;
+            const angle = (i * 30) * (Math.PI / 180);
+            const x = 175 + 130 * Math.sin(angle);
+            const y = 175 - 130 * Math.cos(angle);
+            num.style.left = x + 'px';
+            num.style.top = y + 'px';
+            numbersContainer.appendChild(num);
+
+            // الشحطات
+            const tick = document.createElement('div');
+            tick.className = 'tick';
+            tick.style.transform = `rotate(${i * 30}deg)`;
+            ticksContainer.appendChild(tick);
+        }
+
+        // تحديث الوقت
+        function updateClock() {
+            const now = new Date();
+            const s = now.getSeconds();
+            const m = now.getMinutes();
+            const h = now.getHours();
+
+            const sDeg = s * 6;
+            const mDeg = m * 6 + s * 0.1;
+            const hDeg = (h % 12) * 30 + m * 0.5;
+
+            document.getElementById('second').style.transform = `translateX(-50%) rotate(${sDeg}deg)`;
+            document.getElementById('minute').style.transform = `translateX(-50%) rotate(${mDeg}deg)`;
+            document.getElementById('hour').style.transform = `translateX(-50%) rotate(${hDeg}deg)`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
+
